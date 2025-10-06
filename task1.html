@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>task1</title>
+</head>
+<body>
+    <script>
+    
+   
+    let input = prompt("Введите различные числа через пробел:");
+    let arr = input.split(' ').map(num => parseFloat(num.trim()));
+
+    let minVal = Math.min(...arr);
+    let maxVal = Math.max(...arr);
+    let minIndex = arr.indexOf(minVal);
+    let maxIndex = arr.indexOf(maxVal);
+
+    let start = Math.min(minIndex, maxIndex);
+    let end = Math.max(minIndex, maxIndex);
+    let sumBetween = 0;
+    
+    for (let i = start + 1; i < end; i++) {
+        sumBetween += arr[i];
+    }
+    
+    let result;
+    if (sumBetween < 10) {
+        let product = arr.filter(num => num !== 0)
+                         .reduce((prod, num) => prod * num, 1);
+        result = `Сумма между min и max (${sumBetween}) < 10\nПроизведение ненулевых элементов: ${product}`;
+    } else {
+        let multiples = arr.filter(num => num % minVal === 0);
+        let product = multiples.reduce((prod, num) => prod * num, 1);
+        result = `Сумма между min и max (${sumBetween}) >= 10\nЭлементы, кратные ${minVal}: ${multiples.join(', ')}\nКоличество: ${multiples.length}, Произведение: ${product}`;
+    }
+    
+    alert(result);
+
+
+
+
+    </script>
+</body>
+</html>

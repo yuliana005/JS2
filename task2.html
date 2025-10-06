@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>task2</title>
+</head>
+<body>
+    <script>
+function processMatrix() {
+    let n = parseInt(prompt("Введите порядок квадратной матрицы n:"));
+    
+    if (isNaN(n) || n <= 0) {
+        alert("Ошибка: введите корректный порядок матрицы!");
+        return;
+    }
+
+    let matrix = [];
+    let inputMessage = `Введите ${n} строк по ${n} целых чисел через пробел:`;
+    
+    for (let i = 0; i < n; i++) {
+        let rowInput = prompt(`${inputMessage}\nСтрока ${i + 1}:`);
+        
+        if (rowInput === null) {
+            alert("Отменено пользователем");
+            return;
+        }
+        
+        let row = rowInput.trim().split(/\s+/).map(Number);
+        
+        // Проверяем корректность ввода строки
+        if (row.length !== n || row.some(isNaN)) {
+            alert(`Ошибка: введите ровно ${n} целых чисел для строки ${i + 1}!`);
+            return;
+        }
+        
+        matrix.push(row);
+    }
+ 
+    let result = "Исходная матрица:\n" + matrixToString(matrix) + "\n\n";
+ 
+    for (let i = 0; i < n; i++) {
+        let j = n - 1 - i; 
+        
+        if (matrix[i][j] >= 0) {
+            matrix[i][j] = 0;
+        }
+    }
+
+    result += "Матрица после замены:\n" + matrixToString(matrix);
+    alert(result);
+}
+
+function matrixToString(matrix) {
+    return matrix.map(row => row.join('\t')).join('\n');
+}
+processMatrix();
+
+
+    </script>
+</body>
+</html>
